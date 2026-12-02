@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BIDWORD — The Letter Auction. Bid against three AI rivals for letter tiles, steal once, and build the best word you can.">
+<title>BIDWORD — The Letter Auction</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<noscript><p class="noscript">BIDWORD needs JavaScript to run the auction. Please enable it and reload.</p></noscript>
+<div id="app" aria-live="polite"></div>
+<!-- Scripts load in dependency order: words, rivals, auction, build, render, then the boot. -->
+<script src="src/words.js"></script>
+<script src="src/rivals.js"></script>
+<script src="src/auction.js"></script>
+<script src="src/build.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

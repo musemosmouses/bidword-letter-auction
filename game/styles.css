@@ -1,0 +1,194 @@
+/* BIDWORD — The Letter Auction. Warm auction-house look: deep green felt,
+   cream tiles, gold trim. Everything big enough to read at 768 x 480. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #14261c;
+  color: #f4ead5;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+#app { max-width: 1120px; margin: 0 auto; padding: 8px 20px 16px; }
+
+h1 { font-size: 56px; margin: 2px 0 0; letter-spacing: 5px; color: #ffd97a; text-align: center; }
+h2 { font-size: 26px; margin: 0 0 8px; color: #ffd97a; }
+h3 { font-size: 21px; margin: 0 0 6px; color: #ffd97a; }
+
+button { font-family: inherit; cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+kbd {
+  background: #2c4636; border: 1px solid #6b8f71; border-radius: 4px;
+  padding: 1px 7px; font-family: inherit; font-size: 15px;
+}
+
+/* ---- shared bits ---- */
+
+.topbar {
+  display: flex; justify-content: space-between; gap: 12px;
+  background: #1e3d2f; border: 1px solid #4a6b52; border-radius: 10px;
+  padding: 8px 16px; font-size: 20px;
+}
+.tagline { text-align: center; font-style: italic; font-size: 20px; margin: 2px 0 6px; }
+.coins { font-weight: bold; color: #ffd97a; }
+.log {
+  margin-top: 10px; background: #0f1f16; border: 1px solid #33503e;
+  border-radius: 8px; padding: 6px 14px; font-size: 15px; color: #cfe3d2;
+}
+.empty-rack { color: #9db8a4; font-style: italic; }
+
+/* ---- tiles ---- */
+
+.tile {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 64px; height: 64px; margin: 2px;
+  background: linear-gradient(180deg, #fff8e1, #f0dfae);
+  color: #2b2118; border: 2px solid #b99b5f; border-radius: 8px;
+  font-size: 36px; font-weight: bold; line-height: 1; vertical-align: middle;
+}
+.tile i { font-size: 13px; font-style: normal; color: #7a5c1e; margin-top: 2px; }
+.tile.small { width: 40px; height: 40px; font-size: 22px; }
+.tile.small i { font-size: 10px; }
+.rack-tile {
+  width: 52px; height: 52px; margin: 2px;
+  background: linear-gradient(180deg, #fff8e1, #f0dfae);
+  color: #2b2118; border: 2px solid #b99b5f; border-radius: 8px;
+  font-size: 30px; font-weight: bold; line-height: 1;
+}
+.rack-tile i { display: block; font-size: 12px; font-style: normal; color: #7a5c1e; }
+.rack-tile:hover { border-color: #ffd97a; transform: translateY(-3px); }
+.slot {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 52px; height: 56px; margin: 2px;
+  background: #0f1f16; border: 2px dashed #6b8f71; border-radius: 8px;
+  font-size: 32px; font-weight: bold; color: #ffd97a;
+}
+
+/* ---- buttons ---- */
+
+.big-btn {
+  display: block; margin: 12px auto 2px; padding: 11px 34px;
+  background: #c9a227; color: #1c1503; border: none; border-radius: 10px;
+  font-size: 23px; font-weight: bold;
+}
+.big-btn:hover { background: #ffd97a; }
+.ghost-btn {
+  padding: 12px 22px; background: transparent; color: #f4ead5;
+  border: 2px solid #6b8f71; border-radius: 10px; font-size: 19px;
+}
+.ghost-btn:hover { border-color: #ffd97a; color: #ffd97a; }
+.bid-btn {
+  padding: 12px 18px; margin: 4px; background: #2c6e4f; color: #fff;
+  border: 2px solid #7fb069; border-radius: 10px; font-size: 20px; font-weight: bold;
+}
+.bid-btn:hover { background: #3a8a64; }
+.bid-btn.pass { background: #5b3a2e; border-color: #c98a6b; }
+.bid-btn.pass:hover { background: #7a4a38; }
+
+/* ---- title screen ---- */
+
+.title-cols { display: flex; gap: 20px; align-items: flex-start; margin-top: 8px; }
+.title-left { flex: 0 0 380px; text-align: center; padding-top: 18px; }
+.title-left h1 { font-size: 54px; }
+.checklist { font-size: 20px; color: #ffd97a; margin: 10px 0 14px; line-height: 1.5; }
+.howto {
+  background: #1e3d2f; border: 1px solid #4a6b52; border-radius: 12px;
+  padding: 10px 22px; text-align: left; flex: 1;
+}
+.howto ol { margin: 4px 0; padding-left: 26px; }
+.howto li { margin: 4px 0; }
+.controls { margin: 8px 0 2px; }
+.twist { font-style: italic; color: #ffd97a; margin: 4px 0 2px; }
+.seed-line { text-align: center; color: #9db8a4; font-size: 16px; margin-top: 6px; }
+
+/* ---- auction screen ---- */
+
+.auction-main { display: flex; gap: 14px; margin-top: 10px; }
+.lot-panel {
+  flex: 0 0 320px; background: #1e3d2f; border: 1px solid #4a6b52;
+  border-radius: 12px; padding: 10px 14px; text-align: center;
+}
+.lot-label { font-size: 16px; color: #9db8a4; text-transform: uppercase; letter-spacing: 2px; }
+.lot-tile { margin: 6px 0 2px; }
+.lot-tile .tile { width: 84px; height: 84px; font-size: 52px; }
+.lot-tile .tile i { font-size: 17px; }
+.lot-value { font-size: 17px; color: #cfe3d2; }
+.current-bid { font-size: 24px; margin-top: 6px; }
+.leader-line { font-size: 17px; color: #ffd97a; min-height: 22px; }
+.bid-row { margin-top: 4px; }
+.waiting { font-size: 18px; font-style: italic; color: #cfe3d2; padding: 10px 0; }
+.rivals-panel { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.rival-card {
+  background: #1e3d2f; border: 1px solid #4a6b52; border-left: 8px solid var(--rival-color, #888);
+  border-radius: 10px; padding: 7px 14px;
+}
+.rival-card.leader { border-color: #ffd97a; }
+.rival-card.turn { outline: 2px solid var(--rival-color, #888); }
+.rival-head { font-size: 21px; }
+.rival-title { font-size: 16px; color: #9db8a4; font-style: italic; }
+.rival-coins { font-size: 18px; margin: 2px 0 4px; }
+.passed { color: #c98a6b; font-style: italic; }
+.your-rack-bar {
+  margin-top: 10px; background: #1e3d2f; border: 1px solid #4a6b52;
+  border-radius: 10px; padding: 8px 14px; font-size: 19px;
+}
+.rack-label { font-weight: bold; margin-right: 8px; }
+
+/* ---- build screen ---- */
+
+.build-main { display: flex; gap: 14px; margin-top: 10px; }
+.word-panel {
+  flex: 1; background: #1e3d2f; border: 1px solid #4a6b52;
+  border-radius: 12px; padding: 12px 16px; text-align: center;
+}
+.word-slots { margin: 2px 0 6px; min-height: 58px; }
+.word-preview { font-size: 20px; color: #ffd97a; min-height: 26px; }
+.build-buttons { margin-top: 6px; display: flex; gap: 12px; justify-content: center; align-items: center; }
+.build-buttons .big-btn { margin: 0; }
+.build-hint { font-size: 15px; color: #cfe3d2; margin-top: 8px; }
+.feedback { font-size: 18px; color: #ff9d7a; min-height: 22px; margin-top: 4px; }
+.steal-panel {
+  flex: 0 0 380px; background: #241a2e; border: 1px solid #6b5a8a;
+  border-radius: 12px; padding: 10px 16px;
+}
+.steal-panel p { margin: 2px 0 8px; font-size: 17px; }
+.steal-rival { margin: 6px 0; font-size: 18px; }
+.steal-tile {
+  width: 52px; height: 52px; margin: 2px;
+  background: linear-gradient(180deg, #e8ddff, #cbb8f0);
+  color: #2b1a4a; border: 2px solid #8e7cc3; border-radius: 8px;
+  font-size: 26px; font-weight: bold; line-height: 1; vertical-align: middle;
+}
+.steal-tile i { display: block; font-size: 10px; font-style: normal; color: #5a3d99; }
+.steal-tile:hover:not(:disabled) { border-color: #ffd97a; }
+
+/* ---- results screen ---- */
+
+.results-screen h1 { font-size: 34px; letter-spacing: 2px; }
+.results-table {
+  width: 100%; border-collapse: collapse; margin: 10px 0;
+  background: #1e3d2f; border-radius: 12px; overflow: hidden; font-size: 20px;
+}
+.results-table th, .results-table td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #33503e; }
+.results-table th { background: #14261c; color: #ffd97a; }
+.results-table tr.you-row { background: #2c4a2a; }
+.word-cell { font-size: 24px; font-weight: bold; letter-spacing: 2px; }
+.total-cell { font-size: 26px; color: #ffd97a; }
+.results-note { text-align: center; font-size: 18px; }
+
+/* Shown only when JavaScript is off; the game itself never needs it. */
+.noscript {
+  max-width: 640px; margin: 40px auto; padding: 18px 22px;
+  background: #1e3d2f; border: 1px solid #c98a6b; border-radius: 10px;
+  font-size: 20px; text-align: center;
+}
+
+/* Narrow windows: stack the auction panels instead of squeezing them. */
+@media (max-width: 820px) {
+  .auction-main, .build-main { flex-direction: column; }
+  .lot-panel, .steal-panel { flex: 1 1 auto; }
+  h1 { font-size: 46px; }
+}
